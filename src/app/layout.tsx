@@ -18,8 +18,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body>
-        <NavBar />  
+      <body className="flex w-full">
+        <NavBar />
         {children}
       </body>
     </html>
