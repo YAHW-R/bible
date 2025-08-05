@@ -6,7 +6,7 @@ import connect from "../services/connection"
 const search = async (barString:string) => {
     await connect()
     const res : VerseType[] = await Verse.find({ text: RegExp(barString, "i")  }).limit(100)
-    return res.length === 0 ? "not found" : res
+    return res
 }
 
 export default search

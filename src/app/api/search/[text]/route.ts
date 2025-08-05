@@ -16,9 +16,8 @@ export async function GET(
     }
     const dbResponse = await search(text as string);
 
-    if (typeof dbResponse === "string") {
-        console.log(dbResponse)
-        return NextResponse.json({error: dbResponse}, {status: 404})
+    if (!Array.isArray(dbResponse) || dbResponse.length === 0) {
+        return NextResponse.json({error: "not found"}, {status: 404})
     }
     return NextResponse.json({ verses: dbResponse as VerseType[]}, {status: 200})
 }
